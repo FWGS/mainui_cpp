@@ -175,10 +175,9 @@
     <ClCompile Include="..\controls\YesNoMessageBox.cpp" />
     <ClCompile Include="..\EngineCallback.cpp" />
     <ClCompile Include="..\EventSystem.cpp" />
-    <ClCompile Include="..\font\BaseFontBackend.cpp" />
     <ClCompile Include="..\font\BitmapFont.cpp" />
+    <ClCompile Include="..\font\EngineTTFFont.cpp" />
     <ClCompile Include="..\font\FontManager.cpp" />
-    <ClCompile Include="..\font\WinAPIFont.cpp" />
     <ClCompile Include="..\MenuStrings.cpp" />
     <ClCompile Include="..\menus\AdvancedControls.cpp" />
     <ClCompile Include="..\menus\Audio.cpp" />
@@ -255,11 +254,10 @@
     <ClInclude Include="..\enginecallback_menu.h" />
     <ClInclude Include="..\EventSystem.h" />
     <ClInclude Include="..\extdll_menu.h" />
-    <ClInclude Include="..\font\BaseFontBackend.h" />
     <ClInclude Include="..\font\BitmapFont.h" />
+    <ClInclude Include="..\font\EngineTTFFont.h" />
     <ClInclude Include="..\font\FontManager.h" />
     <ClInclude Include="..\font\FontRenderer.h" />
-    <ClInclude Include="..\font\WinAPIFont.h" />
     <ClInclude Include="..\Image.h" />
     <ClInclude Include="..\menufont.h" />
     <ClInclude Include="..\MenuStrings.h" />

@@ -17,17 +17,8 @@ GNU General Public License for more details.
 #include "BaseMenu.h"
 #include "Utils.h"
 
-#include "BaseFontBackend.h"
-
-#if defined(MAINUI_USE_FREETYPE)
-#include "FreeTypeFont.h"
-#elif defined(MAINUI_USE_STB)
-#include "StbFont.h"
-#elif defined(_WIN32)
-#include "WinAPIFont.h"
-#endif
-
 #include "BitmapFont.h"
+#include "EngineTTFFont.h"
 #include "utflib.h"
 
 #define DEFAULT_MENUFONT "Trebuchet MS"
@@ -35,35 +26,22 @@ GNU General Public License for more details.
 #define DEFAULT_WEIGHT   500
 
 CFontManager *g_FontMgr;
+static ttf_funcs_t *g_pTTFFuncs;
 
 CFontManager::CFontManager()
 {
-#ifdef MAINUI_USE_FREETYPE
-	FT_Init_FreeType( &CFreeTypeFont::m_Library );
-#endif
 	m_Fonts.EnsureCapacity( 4 );
-	m_FontFiles.EnsureCapacity( 2 );
 }
 
 CFontManager::~CFontManager()
 {
-	DeleteAllFonts();
-#ifdef MAINUI_USE_FREETYPE
-	FT_Done_FreeType( CFreeTypeFont::m_Library );
-	CFreeTypeFont::m_Library = NULL;
-#endif
-
-	FOR_EACH_HASHMAP( m_FontFiles, i )
-	{
-		byte *p = m_FontFiles.Element( i ).data;
-		EngFuncs::COM_FreeFile( p );
-	}
-
-	m_FontFiles.Purge();
+	DeleteAllFonts( );
 }
 
 void CFontManager::VidInit( void )
 {
+	g_pTTFFuncs = EngFuncs::textfuncs.pfnGetNativeObject ? (ttf_funcs_t *)EngFuncs::textfuncs.pfnGetNativeObject( "TTFontFuncs" ) : nullptr;
+
 	static float prevScale = 0;
 
 	float scale = uiStatic.scaleY;
@@ -152,9 +130,8 @@ void CFontManager::GetCharABCWide(HFont font, int ch, int &a, int &b, int &c)
 
 int CFontManager::GetCharacterWidth(HFont font, int ch)
 {
-	int a, b, c;
-	GetCharABCWide( font, ch, a, b, c );
-	return a + b + c;
+	CBaseFont *pFont = GetIFontFromHandle( font );
+	return pFont ? pFont->GetCharWidth( ch ) : 0;
 }
 
 int CFontManager::GetCharacterWidthScaled(HFont font, int ch, int height)
@@ -238,9 +215,7 @@ void CFontManager::GetTextSize(HFont fontHandle, const char *text, int *wide, in
 			}
 			else
 			{
-				int a, b, c;
-				font->GetCharABCWidths( uch, a, b, c );
-				x += a + b + c;
+				x += font->GetCharWidth( uch );
 				if( x > _wide )
 					_wide = x;
 			}
@@ -293,9 +268,7 @@ int CFontManager::CutText(HFont fontHandle, const char *text, int height, int vi
 				break; //
 			}
 
-			int a, b, c;
-			font->GetCharABCWidths( uch, a, b, c );
-			x = a + b + c;
+			x = font->GetCharWidth( uch );
 
 			if( uch == ' ' )
 			{
@@ -345,9 +318,7 @@ int CFontManager::CutText(HFont fontHandle, const char *text, int height, int vi
 		if( uch )
 		{
 			// we don't need check for newlines here, it's only done for oneline Field widget
-			int a, b, c;
-			font->GetCharABCWidths( uch, a, b, c );
-			_wide -= a + b + c;
+			_wide -= font->GetCharWidth( uch );
 
 			if( uch == ' ' )
 			{
@@ -436,23 +407,6 @@ int CFontManager::GetTextWideScaled(HFont font, const char *text, const int heig
 	return 0;
 }
 
-void CFontManager::UploadTextureForFont(CBaseFont *font)
-{
-	// upload only latin needed for english and cyrillic needed for russian
-	// maybe it would be extended someday...
-
-	charRange_t range[] =
-	{
-	{ 0x0021, 0x007E, NULL, 0 }, // ascii printable range
-	{ 0x00C0, 0x00FF, NULL, 0 }, // latin-1 supplement (letters only)
-	{ 0x0100, 0x017F, NULL, 0 }, // latin extended a
-	{ 0x0400, 0x045F, NULL, 0 }, // cyrillic range
-	{ 0, 0, table_cp1251, V_ARRAYSIZE( table_cp1251 ) }, // cp1251
-	};
-
-	font->UploadGlyphsForRanges( range, V_ARRAYSIZE( range ) );
-}
-
 int CFontManager::DrawCharacter(HFont fontHandle, int ch, Point pt, int charH, const unsigned int color, bool forceAdditive )
 {
 	CBaseFont *font = GetIFontFromHandle( fontHandle );
@@ -461,13 +415,6 @@ int CFontManager::DrawCharacter(HFont fontHandle, int ch, Point pt, int charH, c
 		return 0;
 
 	return font->DrawCharacter( ch, pt, charH, color, forceAdditive );
-}
-
-void CFontManager::DebugDraw(HFont fontHandle)
-{
-	CBaseFont *font = GetIFontFromHandle(fontHandle);
-
-	font->DebugDraw();
 }
 
 
@@ -482,20 +429,18 @@ HFont CFontBuilder::Create()
 		{
 			font = g_FontMgr->m_Fonts[i];
 
-			if( font->IsEqualTo( m_szName, m_iTall, m_iWeight, m_iBlur, m_iFlags ) )
+			if( font && font->IsEqualTo( m_szName, m_iTall, m_iWeight, m_iBlur, m_iFlags ) )
 				return i + 1;
 		}
 	}
 
-#if defined(MAINUI_USE_FREETYPE)
-	font = new CFreeTypeFont();
-#elif defined(MAINUI_USE_STB)
-	font = new CStbFont();
-#elif defined(_WIN32) && defined(MAINUI_USE_CUSTOM_FONT_RENDER)
-	font = new CWinAPIFont();
-#else
-	font = new CBitmapFont();
-#endif
+	if( !g_pTTFFuncs && EngFuncs::textfuncs.pfnGetNativeObject )
+		g_pTTFFuncs = (ttf_funcs_t *)EngFuncs::textfuncs.pfnGetNativeObject( "TTFontFuncs" );
+
+	if( g_pTTFFuncs )
+		font = new CEngineTTFFont( g_pTTFFuncs );
+	else
+		font = new CBitmapFont( );
 
 	double starttime = EngFuncs::DoubleTime();
 
@@ -514,8 +459,6 @@ HFont CFontBuilder::Create()
 		}
 	}
 
-	g_FontMgr->UploadTextureForFont( font );
-
 	double endtime = EngFuncs::DoubleTime();
 
 	Con_DPrintf( "Rendering %s(%i, %i) took %f seconds\n", font->GetName(), m_iTall, m_iWeight, endtime - starttime );
@@ -532,42 +475,41 @@ HFont CFontBuilder::Create()
 	return g_FontMgr->m_Fonts.AddToTail(font) + 1;
 }
 
-bool CFontManager::FindFontDataFile( const char *name, int tall, int weight, int flags, char *dataFile, size_t dataFileChars )
+// originally from BaseFontBackend
+CBaseFont::CBaseFont( ) : m_iTall( 0 ), m_iWeight( 0 ), m_iFlags( 0 ), m_iHeight( 0 ),
+m_iMaxCharWidth( 0 ), m_iAscent( 0 ), m_bAdditive( false ), m_iBlur( 0 ),
+m_fBrighten( 1.0f ), m_iScanlineOffset( 0 ), m_fScanlineScale( 0.0f ),
+m_iOutlineSize( 0 ), m_iEllipsisWide( 0 )
 {
-	if( !strcmp( name, "Trebuchet MS" ))
-	{
-		Q_strncpy( dataFile, "gfx/fonts/FiraSans-Regular.ttf", dataFileChars );
-		return true;
-	}
-	else if( !strcmp( name, "Tahoma" ))
-	{
-		Q_strncpy( dataFile, "gfx/fonts/tahoma.ttf", dataFileChars );
-		return true;
-	}
-
-	return false;
+	m_szName[0] = 0;
 }
 
-byte *CFontManager::LoadFontDataFile( const char *vfspath, int *plen )
+CBaseFont::~CBaseFont( )
 {
-	int i = m_FontFiles.Find( vfspath );
-	if( i != m_FontFiles.InvalidIndex( ))
-	{
-		if( plen )
-			*plen = m_FontFiles[i].length;
+}
 
-		return m_FontFiles[i].data;
-	}
-	int len = 0;
-	byte *p = EngFuncs::COM_LoadFile( vfspath, &len );
-	if( p != nullptr )
-	{
-		if( plen )
-			*plen = len;
+void CBaseFont::GetCharABCWidths( int ch, int &a, int &b, int &c )
+{
+	a = c = 0;
+	b = GetCharWidth( ch );
+}
 
-		font_file file = { len, p };
-		m_FontFiles.Insert( vfspath, file );
-	}
+bool CBaseFont::IsEqualTo( const char *name, int tall, int weight, int blur, int flags )  const
+{
+	if( stricmp( name, m_szName ) )
+		return false;
 
-	return p;
+	if( m_iTall != tall )
+		return false;
+
+	if( m_iWeight != weight )
+		return false;
+
+	if( m_iBlur != blur )
+		return false;
+
+	if( m_iFlags != flags )
+		return false;
+
+	return true;
 }

@@ -14,7 +14,6 @@ GNU General Public License for more details.
 */
 
 #include "BaseMenu.h"
-#include "BaseFontBackend.h"
 #include "BitmapFont.h"
 #include "utflib.h"
 
@@ -61,34 +60,26 @@ bool CBitmapFont::Create(const char *name, int tall, int weight, int blur, float
 	else
 #endif
 		m_iHeight = m_iTall = MAINUI_CONSOLE_FONT_HEIGHT;
-	int a, c;
-	GetCharABCWidths( '.', a, m_iEllipsisWide, c );
-	m_iEllipsisWide *= 3;
+	m_iEllipsisWide = GetCharWidth( '.' ) * 3;
 
 	return true;
 }
 
-void CBitmapFont::GetCharRGBA(int ch, Point pt, Size sz, byte *rgba, Size &drawSize)
+// optimization for font manager
+int CBitmapFont::GetCharWidth( int ch )
 {
-
-}
-
-void CBitmapFont::GetCharABCWidthsNoCache( int ch, int &a, int &b, int &c )
-{
-	// static font not uses cache
-	return;
+	if( hImage )
+		return m_iHeight / 2 - 1;
+	int b = 0;
+	char str[2] = { (char)ch, 0 };
+	EngFuncs::engfuncs.pfnDrawConsoleStringLen( str, &b, NULL );
+	return b;
 }
 
 void CBitmapFont::GetCharABCWidths(int ch, int &a, int &b, int &c)
 {
 	a = c = 0;
-	if( hImage )
-		b = m_iHeight/2-1;
-	else
-	{
-		char str[2] = {(char)ch, 0};
-		EngFuncs::engfuncs.pfnDrawConsoleStringLen( str, &b, NULL );
-	}
+	b = GetCharWidth( ch );
 }
 
 bool CBitmapFont::HasChar(int ch) const
@@ -97,11 +88,6 @@ bool CBitmapFont::HasChar(int ch) const
 		|| ( ch >= 0x0400 && ch <= 0x045F ) ) // cyrillic
 		return true;
 	return false;
-}
-
-void CBitmapFont::UploadGlyphsForRanges(charRange_t *range, int rangeSize)
-{
-
 }
 
 int CBitmapFont::DrawCharacter(int ch, Point pt, int charH, const unsigned int color, bool forceAdditive)
