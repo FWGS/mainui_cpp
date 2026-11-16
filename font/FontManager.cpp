@@ -38,9 +38,15 @@ CFontManager::~CFontManager()
 	DeleteAllFonts( );
 }
 
+static ttf_funcs_t *GetTTFFuncs( void )
+{
+	ttf_funcs_t *pfns = EngFuncs::textfuncs.pfnGetNativeObject ? (ttf_funcs_t *)EngFuncs::textfuncs.pfnGetNativeObject( "TTFontFuncs" ) : nullptr;
+	return ( pfns && pfns->size == (int)sizeof( ttf_funcs_t )) ? pfns : nullptr;
+}
+
 void CFontManager::VidInit( void )
 {
-	g_pTTFFuncs = EngFuncs::textfuncs.pfnGetNativeObject ? (ttf_funcs_t *)EngFuncs::textfuncs.pfnGetNativeObject( "TTFontFuncs" ) : nullptr;
+	g_pTTFFuncs = GetTTFFuncs();
 
 	static float prevScale = 0;
 
@@ -434,8 +440,8 @@ HFont CFontBuilder::Create()
 		}
 	}
 
-	if( !g_pTTFFuncs && EngFuncs::textfuncs.pfnGetNativeObject )
-		g_pTTFFuncs = (ttf_funcs_t *)EngFuncs::textfuncs.pfnGetNativeObject( "TTFontFuncs" );
+	if( !g_pTTFFuncs )
+		g_pTTFFuncs = GetTTFFuncs();
 
 	if( g_pTTFFuncs )
 		font = new CEngineTTFFont( g_pTTFFuncs );

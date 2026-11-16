@@ -17,19 +17,12 @@ def configure(conf):
 	if not conf.check_std('cxx11'):
 		conf.define('MY_COMPILER_SUCKS', 1)
 
-	if conf.env.DEST_OS in ['android', 'darwin', 'nswitch', 'psvita', 'ps4', 'emscripten'] or conf.env.MAGX:
-		conf.options.USE_STBTT = True
-
-	conf.define('MAINUI_USE_CUSTOM_FONT_RENDER', 1)
-
 	nortti = {
 		'msvc': ['/GR-'],
 		'default': ['-fno-rtti']
 	}
 
 	conf.env.append_unique('CXXFLAGS', conf.get_flags_by_compiler(nortti, conf.env.COMPILER_CC))
-
-	conf.define_cond('MAINUI_USE_STB', conf.options.USE_STBTT)
 
 	if conf.env.DEST_OS in ['android', 'psp']:
 		conf.env.append_unique('CXXFLAGS', '-fno-exceptions')
