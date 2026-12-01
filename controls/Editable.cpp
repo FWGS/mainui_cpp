@@ -22,11 +22,6 @@ CMenuEditable::CMenuEditable() : BaseClass(), bUpdateImmediately( false ),
 	m_szString[0] = m_szOriginalString[0] = 0;
 }
 
-void CMenuEditable::LinkCvar(const char *)
-{
-	assert(("Derivative class does not implement LinkCvar(const char*) method. You need to specify types."));
-}
-
 void CMenuEditable::LinkCvar(const char *name, cvarType_e type)
 {
 	m_szCvarName = name;

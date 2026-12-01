@@ -125,7 +125,6 @@ public:
 		case 1: return Element( line ).comment;
 		case 2: return Element( line ).elapsed_time;
 		}
-		ASSERT( 0 );
 		return NULL;
 	}
 	unsigned int GetAlignmentForColumn(int column) const override

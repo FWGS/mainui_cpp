@@ -22,16 +22,6 @@ GNU General Public License for more details.
 #include "BMPUtils.h"
 #include "miniutl.h"
 
-//
-// How did I ever live without ASSERT?
-//
-#ifdef _DEBUG
-void DBG_AssertFunction( bool fExpr, const char* szExpr, const char* szFile, int szLine, const char* szMessage );
-#define ASSERT( f )		DBG_AssertFunction( f, #f, __FILE__, __LINE__, NULL )
-#else
-#define ASSERT( f )
-#endif
-
 extern ui_globalvars_t		*gpGlobals;
 
 // exports

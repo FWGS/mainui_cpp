@@ -300,8 +300,6 @@ void CMenuSpinControl::SetCurrentValue( float curValue )
 
 void CMenuSpinControl::SetCurrentValue( const char *stringValue )
 {
-	ASSERT( m_pModel );
-
 	if( !m_pModel )
 		return;
 
@@ -340,7 +338,14 @@ void CMenuSpinControl::Display()
 	}
 	else
 	{
-		ASSERT( m_flCurValue >= m_flMinValue && m_flCurValue <= m_flMaxValue );
+		int rows = m_pModel->GetRows();
+
+		if( !( m_flCurValue >= 0 && m_flCurValue < rows ))
+		{
+			Con_Printf( "%s: index %g is out of range for %d items\n", __func__, m_flCurValue, rows );
+			return;
+		}
+
 		const char *stringValue = m_pModel->GetText( (int)m_flCurValue );
 
 		switch( m_eType )

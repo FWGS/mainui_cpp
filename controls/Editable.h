@@ -39,6 +39,9 @@ public:
 	// setup editable
 	void LinkCvar( const char *name, cvarType_e type );
 
+	// every derived class links with the cvar type it works with by default
+	virtual void LinkCvar( const char *name ) = 0;
+
 	// Getters
 	inline const char *CvarName()   const { return m_szCvarName; }
 	inline float       CvarValue()  const { return m_flValue; }
@@ -82,11 +85,6 @@ protected:
 
 	char		m_szString[CS_SIZE], m_szOriginalString[CS_SIZE];
 	float		m_flValue, m_flOriginalValue;
-
-private:
-	// A possible shortcut for derived class, that support only one cvar type
-	// derived class can move it to public and implement
-	virtual void LinkCvar( const char *name );
 };
 
 #endif // MENU_EDITABLE_H
