@@ -17,6 +17,7 @@ FILES_LIST=" \
 	common/port.h \
 	common/q_client.h \
 	common/ref_params.h \
+	common/triangleapi.h \
 	common/weaponinfo.h \
 	common/wrect.h \
 	common/xash3d_types.h \
