@@ -862,8 +862,21 @@ bool CGbxNightfire::Options( CGbxGui &gui, const CGbxArgs &args )
 
 	if( !strcmp( what, "VIDEO_MODESWITCH" ))
 	{
-		SetCvar( "fullscreen", m_Pending.windowed ? 0.0f : 1.0f );
-		SetCvar( "vid_mode", (float)m_Pending.mode );
+		// vid_mode is only stored by the engine, vid_setmode switches; the window
+		// mode goes first so the switch lands in it (as the stock video menu does).
+		// fullscreen is left alone unless toggled, it may be 2 (borderless)
+		if( m_Pending.windowed != m_Applied.windowed )
+			SetCvar( "fullscreen", m_Pending.windowed ? 0.0f : 1.0f );
+
+		if( m_Pending.mode != m_Applied.mode )
+		{
+			char cmd[32];
+
+			snprintf( cmd, sizeof( cmd ), "vid_setmode %d", m_Pending.mode );
+			m_pGame->Command( cmd );
+			SetCvar( "vid_mode", (float)m_Pending.mode );
+		}
+
 		m_Applied = m_Pending;
 		return true;
 	}

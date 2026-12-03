@@ -233,8 +233,21 @@ static void TestNightfire()
 	CHECK_STR( game.m_Cvars.Get( "vid_mode" ), "1" );
 	RUN( gui, "GUI_ACTION_SERVER_OPTIONS", "VIDEO_MODESWITCH" );
 	CHECK_STR( game.m_Cvars.Get( "vid_mode" ), "0" ); CHECK_STR( game.m_Cvars.Get( "fullscreen" ), "0" );
+	CHECK( game.Count( "vid_setmode 0" ) == 1 ); // vid_mode alone does not switch in Xash
 	RUN( gui, "GUI_ACTION_SERVER_OPTIONS", "GETFIELD", "VIDEO_CHANGED", "f" );
 	CHECK_NEAR( Float( gui, "f" ), 0 );
+	// window mode only: no resize
+	RUN( gui, "GUI_ACTION_SERVER_OPTIONS", "SETFIELD", "VIDEO_WINDOWED", "0" );
+	RUN( gui, "GUI_ACTION_SERVER_OPTIONS", "VIDEO_MODESWITCH" );
+	CHECK_STR( game.m_Cvars.Get( "fullscreen" ), "1" );
+	CHECK( game.Count( "vid_setmode 0" ) == 1 );
+	// resolution only: borderless stays borderless
+	game.m_Cvars.Set( "fullscreen", "2" );
+	RUN( gui, "GUI_ACTION_SERVER_OPTIONS", "LOADOPTIONS" );
+	RUN( gui, "GUI_ACTION_SERVER_OPTIONS", "SETFIELD", "VIDEO_RESOLUTION", "1" );
+	RUN( gui, "GUI_ACTION_SERVER_OPTIONS", "VIDEO_MODESWITCH" );
+	CHECK_STR( game.m_Cvars.Get( "fullscreen" ), "2" ); CHECK_STR( game.m_Cvars.Get( "vid_mode" ), "1" );
+	CHECK_STR( game.Last(), "vid_setmode 1" );
 
 	game.m_Kept.Set( "bot_list", "Jaws,3,2,Oddjob,1,1," );
 	RUN( gui, "GUI_ACTION_BOT_HELPER", "LOADBOTLIST" );
