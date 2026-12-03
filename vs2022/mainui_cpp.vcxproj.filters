@@ -25,6 +25,9 @@
     <Filter Include="Файлы заголовков\model">
       <UniqueIdentifier>{74e13f32-8e48-400f-8a25-5ce9e7654889}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы заголовков\gbxgui">
+      <UniqueIdentifier>{65d15a94-5bde-4878-a717-f8eea10e92f0}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Исходные файлы\controls">
       <UniqueIdentifier>{f9a28e72-d9d1-4617-b1a8-5967bc46edd7}</UniqueIdentifier>
     </Filter>
@@ -39,6 +42,9 @@
     </Filter>
     <Filter Include="Исходные файлы\miniutl">
       <UniqueIdentifier>{f6a8cbbd-f8d1-4563-be0e-a2d97ce1a426}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\gbxgui">
+      <UniqueIdentifier>{b4ec2944-c1ad-4c9d-8e6a-96b75d57c344}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -267,6 +273,9 @@
     <ClCompile Include="..\menus\WorldMap.cpp">
       <Filter>Исходные файлы\menus</Filter>
     </ClCompile>
+    <ClCompile Include="..\menus\GbxFrontend.cpp">
+      <Filter>Исходные файлы\menus</Filter>
+    </ClCompile>
     <ClCompile Include="..\miniutl\utlmemory.cpp">
       <Filter>Исходные файлы\miniutl</Filter>
     </ClCompile>
@@ -284,6 +293,42 @@
     </ClCompile>
     <ClCompile Include="..\miniutl\utlbuffer.cpp">
       <Filter>Исходные файлы\miniutl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\gbxgui\GbxCvars.cpp">
+      <Filter>Исходные файлы\gbxgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\gbxgui\GbxDocument.cpp">
+      <Filter>Исходные файлы\gbxgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\gbxgui\GbxFont.cpp">
+      <Filter>Исходные файлы\gbxgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\gbxgui\GbxGui.cpp">
+      <Filter>Исходные файлы\gbxgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\gbxgui\GbxKeys.cpp">
+      <Filter>Исходные файлы\gbxgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\gbxgui\GbxLexer.cpp">
+      <Filter>Исходные файлы\gbxgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\gbxgui\GbxManager.cpp">
+      <Filter>Исходные файлы\gbxgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\gbxgui\GbxNightfire.cpp">
+      <Filter>Исходные файлы\gbxgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\gbxgui\GbxPainter.cpp">
+      <Filter>Исходные файлы\gbxgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\gbxgui\GbxPreprocessor.cpp">
+      <Filter>Исходные файлы\gbxgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\gbxgui\GbxSchema.cpp">
+      <Filter>Исходные файлы\gbxgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\gbxgui\GbxSystem.cpp">
+      <Filter>Исходные файлы\gbxgui</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -451,6 +496,48 @@
     </ClInclude>
     <ClInclude Include="..\model\BaseArrayModel.h">
       <Filter>Файлы заголовков\model</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gbxgui\GbxCvars.h">
+      <Filter>Файлы заголовков\gbxgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gbxgui\GbxDevice.h">
+      <Filter>Файлы заголовков\gbxgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gbxgui\GbxDocument.h">
+      <Filter>Файлы заголовков\gbxgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gbxgui\GbxFont.h">
+      <Filter>Файлы заголовков\gbxgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gbxgui\GbxGame.h">
+      <Filter>Файлы заголовков\gbxgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gbxgui\GbxGui.h">
+      <Filter>Файлы заголовков\gbxgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gbxgui\GbxLexer.h">
+      <Filter>Файлы заголовков\gbxgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gbxgui\GbxManager.h">
+      <Filter>Файлы заголовков\gbxgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gbxgui\GbxNightfire.h">
+      <Filter>Файлы заголовков\gbxgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gbxgui\GbxPainter.h">
+      <Filter>Файлы заголовков\gbxgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gbxgui\GbxPreprocessor.h">
+      <Filter>Файлы заголовков\gbxgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gbxgui\GbxSchema.h">
+      <Filter>Файлы заголовков\gbxgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gbxgui\GbxScript.h">
+      <Filter>Файлы заголовков\gbxgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gbxgui\GbxSystem.h">
+      <Filter>Файлы заголовков\gbxgui</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
