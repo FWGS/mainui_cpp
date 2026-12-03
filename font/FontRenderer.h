@@ -9,7 +9,9 @@ enum EFontFlags
 	FONT_NONE      = 0,
 	FONT_ITALIC    = 1 << 0,
 	FONT_UNDERLINE = 1 << 1,
-	FONT_STRIKEOUT = 1 << 2
+	FONT_STRIKEOUT = 1 << 2,
+	FONT_NEAREST   = 1 << 3,
+	FONT_MONO      = 1 << 4
 };
 #define UI_CONSOLE_CHAR_WIDTH	9
 #define UI_CONSOLE_CHAR_HEIGHT  18
@@ -25,11 +27,7 @@ enum EFontFlags
 
 enum EFontSizes
 {
-#ifdef CLIENT_DLL // hack!
-	QM_DEFAULTFONT = 1, // medium size font
-#else
 	QM_DEFAULTFONT = 0, // medium size font
-#endif
 	QM_SMALLFONT,       // small
 	QM_BIGFONT,         // big
 	QM_BOLDFONT,
@@ -46,8 +44,6 @@ public:
 
 		m_iFlags = FONT_NONE;
 		m_iBlur = m_iScanlineOffset = m_iOutlineSize = 0;
-		m_hForceHandle = -1;
-
 		m_fScanlineScale = 0.7f;
 		m_fBrighten = 1.0f;
 	}
@@ -81,22 +77,14 @@ public:
 	HFont Create();
 
 private:
-	CFontBuilder &SetHandleNum( HFont num ) // restricted only for FontManager
-	{
-		m_hForceHandle = num;
-		return *this;
-	}
-
 	const char *m_szName;
 	int m_iTall, m_iWeight, m_iFlags;
 	int m_iBlur;
 	float m_fBrighten;
 
 	int m_iOutlineSize;
-
 	int m_iScanlineOffset;
 	float m_fScanlineScale;
-	HFont m_hForceHandle;
 	friend class CFontManager;
 };
 

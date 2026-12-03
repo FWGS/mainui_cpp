@@ -86,28 +86,28 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;MAINUI_USE_CUSTOM_FONT_RENDER;STDINT_H=&lt;stdint.h&gt;;WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;STDINT_H=&lt;stdint.h&gt;;WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>../;../controls;../font;../menus;../model;../miniutl;../sdk_includes/common;../sdk_includes/engine;../sdk_includes/pm_shared;../sdk_includes/public;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>gdi32.lib;user32.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>user32.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;MAINUI_USE_CUSTOM_FONT_RENDER;STDINT_H=&lt;stdint.h&gt;;WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;STDINT_H=&lt;stdint.h&gt;;WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>../;../controls;../font;../menus;../model;../miniutl;../sdk_includes/common;../sdk_includes/engine;../sdk_includes/pm_shared;../sdk_includes/public;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>gdi32.lib;user32.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>user32.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -116,7 +116,7 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;MAINUI_USE_CUSTOM_FONT_RENDER;STDINT_H=&lt;stdint.h&gt;;WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;STDINT_H=&lt;stdint.h&gt;;WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>../;../controls;../font;../menus;../model;../miniutl;../sdk_includes/common;../sdk_includes/engine;../sdk_includes/pm_shared;../sdk_includes/public;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
@@ -126,7 +126,7 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>gdi32.lib;user32.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>user32.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -135,7 +135,7 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;MAINUI_USE_CUSTOM_FONT_RENDER;STDINT_H=&lt;stdint.h&gt;;WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;STDINT_H=&lt;stdint.h&gt;;WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>../;../controls;../font;../menus;../model;../miniutl;../sdk_includes/common;../sdk_includes/engine;../sdk_includes/pm_shared;../sdk_includes/public;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
@@ -144,7 +144,7 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>gdi32.lib;user32.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>user32.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -175,10 +175,9 @@
     <ClCompile Include="..\controls\YesNoMessageBox.cpp" />
     <ClCompile Include="..\EngineCallback.cpp" />
     <ClCompile Include="..\EventSystem.cpp" />
-    <ClCompile Include="..\font\BaseFontBackend.cpp" />
     <ClCompile Include="..\font\BitmapFont.cpp" />
+    <ClCompile Include="..\font\EngineTTFFont.cpp" />
     <ClCompile Include="..\font\FontManager.cpp" />
-    <ClCompile Include="..\font\WinAPIFont.cpp" />
     <ClCompile Include="..\MenuStrings.cpp" />
     <ClCompile Include="..\menus\AdvancedControls.cpp" />
     <ClCompile Include="..\menus\Audio.cpp" />
@@ -255,11 +254,10 @@
     <ClInclude Include="..\enginecallback_menu.h" />
     <ClInclude Include="..\EventSystem.h" />
     <ClInclude Include="..\extdll_menu.h" />
-    <ClInclude Include="..\font\BaseFontBackend.h" />
     <ClInclude Include="..\font\BitmapFont.h" />
+    <ClInclude Include="..\font\EngineTTFFont.h" />
     <ClInclude Include="..\font\FontManager.h" />
     <ClInclude Include="..\font\FontRenderer.h" />
-    <ClInclude Include="..\font\WinAPIFont.h" />
     <ClInclude Include="..\Image.h" />
     <ClInclude Include="..\menufont.h" />
     <ClInclude Include="..\MenuStrings.h" />

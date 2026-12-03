@@ -7,19 +7,7 @@ import os
 
 top = '.'
 
-FT2_CHECK='''extern "C" {
-#include <ft2build.h>
-#include FT_FREETYPE_H
-}
-
-int main() { return FT_Init_FreeType( NULL ); }
-'''
-
 def options(opt):
-	grp = opt.add_option_group('MainUI C++ options')
-	grp.add_option('--enable-stbtt', action = 'store_true', dest = 'USE_STBTT', default = False,
-		help = 'prefer stb_truetype.h over freetype [default: %(default)s]')
-
 	return
 
 def configure(conf):
@@ -29,11 +17,6 @@ def configure(conf):
 	if not conf.check_std('cxx11'):
 		conf.define('MY_COMPILER_SUCKS', 1)
 
-	if conf.env.DEST_OS in ['android', 'darwin', 'nswitch', 'psvita', 'ps4', 'emscripten'] or conf.env.MAGX:
-		conf.options.USE_STBTT = True
-
-	conf.define('MAINUI_USE_CUSTOM_FONT_RENDER', 1)
-
 	nortti = {
 		'msvc': ['/GR-'],
 		'default': ['-fno-rtti']
@@ -41,15 +24,8 @@ def configure(conf):
 
 	conf.env.append_unique('CXXFLAGS', conf.get_flags_by_compiler(nortti, conf.env.COMPILER_CC))
 
-	conf.define_cond('MAINUI_USE_STB', conf.options.USE_STBTT)
-
 	if conf.env.DEST_OS in ['android', 'psp']:
 		conf.env.append_unique('CXXFLAGS', '-fno-exceptions')
-
-	if conf.env.DEST_OS != 'win32' and conf.env.DEST_OS != 'dos':
-		if not conf.options.USE_STBTT and not conf.options.LOW_MEMORY:
-			conf.check_pkg('freetype2', 'FT2', FT2_CHECK)
-			conf.define('MAINUI_USE_FREETYPE', 1)
 
 def build(bld):
 	source = bld.path.ant_glob([
@@ -79,7 +55,7 @@ def build(bld):
 		source   = source,
 		target   = 'menu',
 		includes = includes,
-		use      = 'werror FT2 GDI32 USER32 yy_thunks',
+		use      = 'werror USER32 yy_thunks',
 		install_path = bld.env.LIBDIR,
 		cmake_skip = True
 	)

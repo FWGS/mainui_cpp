@@ -14,7 +14,6 @@ GNU General Public License for more details.
 */
 
 #include "BaseMenu.h"
-#include "BaseFontBackend.h"
 #include "BitmapFont.h"
 #include "utflib.h"
 
@@ -46,7 +45,6 @@ bool CBitmapFont::Create(const char *name, int tall, int weight, int blur, float
 	m_fBrighten = brighten;
 
 	m_iOutlineSize = outlineSize;
-
 	m_iScanlineOffset = scanlineOffset;
 	m_fScanlineScale = scanlineScale;
 	m_iAscent = 0;
@@ -61,34 +59,28 @@ bool CBitmapFont::Create(const char *name, int tall, int weight, int blur, float
 	else
 #endif
 		m_iHeight = m_iTall = MAINUI_CONSOLE_FONT_HEIGHT;
-	int a, c;
-	GetCharABCWidths( '.', a, m_iEllipsisWide, c );
-	m_iEllipsisWide *= 3;
+	m_iEllipsisWide = GetCharWidth( '.' ) * 3;
 
 	return true;
 }
 
-void CBitmapFont::GetCharRGBA(int ch, Point pt, Size sz, byte *rgba, Size &drawSize)
+// optimization for font manager
+int CBitmapFont::GetCharWidth( int ch )
 {
-
-}
-
-void CBitmapFont::GetCharABCWidthsNoCache( int ch, int &a, int &b, int &c )
-{
-	// static font not uses cache
-	return;
+	if( hImage )
+		return m_iHeight / 2 - 1;
+	int b = 0;
+	char str[5];
+	size_t len = Q_EncodeUTF8( str, (uint32_t)ch );
+	str[len] = 0;
+	EngFuncs::engfuncs.pfnDrawConsoleStringLen( str, &b, NULL );
+	return b;
 }
 
 void CBitmapFont::GetCharABCWidths(int ch, int &a, int &b, int &c)
 {
 	a = c = 0;
-	if( hImage )
-		b = m_iHeight/2-1;
-	else
-	{
-		char str[2] = {(char)ch, 0};
-		EngFuncs::engfuncs.pfnDrawConsoleStringLen( str, &b, NULL );
-	}
+	b = GetCharWidth( ch );
 }
 
 bool CBitmapFont::HasChar(int ch) const
@@ -99,32 +91,30 @@ bool CBitmapFont::HasChar(int ch) const
 	return false;
 }
 
-void CBitmapFont::UploadGlyphsForRanges(charRange_t *range, int rangeSize)
-{
-
-}
-
 int CBitmapFont::DrawCharacter(int ch, Point pt, int charH, const unsigned int color, bool forceAdditive)
 {
-	// let's say we have twice lower width from height
-	// cp1251 now
-	if( ch >= 0x0410 && ch <= 0x042F )
-		ch = ch - 0x410 + 0xC0;
-	if( ch >= 0x0430 && ch <= 0x044F )
-		ch = ch - 0x430 + 0xE0;
-	else
-	{
-		int i;
-		for( i = 0; i < 64; i++ )
-			if( table_cp1251[i] == ch )
-				ch = i + 0x80;
-	}
-
 	// Draw character doesn't works with alpha override
 	// EngFuncs::DrawCharacter( pt.x, pt.y, sz.h / 2, sz.h, ch, (int)iColor, hImage );
 
 	if( hImage )
 	{
+		// menufont.h atlas uses CP1251 but engine pfnDrawConsoleString expects UTF-8
+		if( ch >= 0x0410 && ch <= 0x042F )
+			ch = ch - 0x410 + 0xC0;
+		else if( ch >= 0x0430 && ch <= 0x044F )
+			ch = ch - 0x430 + 0xE0;
+		else
+		{
+			for( int i = 0; i < 64; i++ )
+			{
+				if( table_cp1251[i] == ch )
+				{
+					ch = i + 0x80;
+					break;
+				}
+			}
+		}
+
 		EngFuncs::PIC_Set( hImage, Red( color ), Green( color ), Blue( color ), Alpha( color ));
 
 		float	row, col, size;
@@ -153,7 +143,9 @@ int CBitmapFont::DrawCharacter(int ch, Point pt, int charH, const unsigned int c
 	}
 	else
 	{
-		char str[2] = {(char)ch, 0};
+		char str[5];
+		size_t len = Q_EncodeUTF8( str, (uint32_t)ch );
+		str[len] = 0;
 		EngFuncs::engfuncs.pfnDrawSetTextColor( Red( color ), Green( color ), Blue( color ), Alpha( color ) );
 
 		return EngFuncs::engfuncs.pfnDrawConsoleString( pt.x, pt.y, str ) - pt.x;

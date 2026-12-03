@@ -17,12 +17,58 @@ GNU General Public License for more details.
 #define FONTMANAGER_H
 
 #include "utlvector.h"
-#include "utlhashmap.h"
 #include "utlstring.h"
 #include "Primitive.h"
 #include "FontRenderer.h"
 
-class CBaseFont;
+#include "BaseMenu.h"
+
+#if defined(__ANDROID__) || TARGET_OS_IPHONE || defined(XASH_SAILFISH) || defined(MAINUI_FONT_SCALE)
+#define SCALE_FONTS
+#endif
+
+class CBaseFont
+{
+public:
+	CBaseFont( );
+	virtual ~CBaseFont( );
+
+	virtual bool Create(
+		const char *name,
+		int tall, int weight,
+		int blur, float brighten,
+		int outlineSize,
+		int scanlineOffset, float scanlineScale,
+		int flags ) = 0;
+	virtual int GetCharWidth( int ch ) = 0;
+	virtual void GetCharABCWidths( int ch, int &a, int &b, int &c ) = 0;
+	virtual bool HasChar( int ch ) const = 0;
+	virtual void SetRenderMode( bool forceAdditive ) {}
+	virtual int DrawCharacter( int ch, Point pt, int charH, const unsigned int color, bool forceAdditive = false ) = 0;
+
+	inline int GetHeight( ) const { return m_iHeight; }
+	inline int GetTall( ) const { return m_iTall; }
+	inline const char *GetName( ) const { return m_szName; }
+	inline int GetAscent( ) const { return m_iAscent; }
+	inline int GetMaxCharWidth( ) const { return m_iMaxCharWidth; }
+	inline int GetFlags( ) const { return m_iFlags; }
+	inline int GetWeight( ) const { return m_iWeight; }
+	inline int GetEllipsisWide( ) const { return m_iEllipsisWide; }
+
+	bool IsEqualTo( const char *name, int tall, int weight, int blur, float brighten, int outlineSize, int scanlineOffset, float scanlineScale, int flags ) const;
+
+protected:
+	char  m_szName[128];
+	int   m_iTall, m_iWeight, m_iFlags, m_iHeight, m_iMaxCharWidth;
+	int   m_iAscent;
+	int   m_iBlur;
+	float m_fBrighten;
+	int   m_iScanlineOffset;
+	float m_fScanlineScale;
+	int   m_iOutlineSize;
+	int   m_iEllipsisWide;
+	friend class CFontManager;
+};
 
 /*
  * Font manager is used for creating and operating with fonts
@@ -63,35 +109,21 @@ public:
 
 	int GetTextWideScaled( HFont font, const char *text, const int height, int size = -1 );
 
+	void SetRenderMode( HFont font, bool forceAdditive );
 	int DrawCharacter( HFont font, int ch, Point pt, int charH, const unsigned int color, bool forceAdditive = false );
 
-	void DebugDraw( HFont font );
-	CBaseFont *GetIFontFromHandle( HFont font );
-
 	int GetEllipsisWide( HFont font ); // cached wide of "..."
-
-	bool FindFontDataFile( const char *name, int tall, int weight, int flags, char *dataFile, size_t dataFileChars );
-	unsigned char *LoadFontDataFile( const char *virtualpath, int *length = nullptr );
 private:
+	CBaseFont *GetIFontFromHandle( HFont font );
 	int  GetCharacterWidth( HFont font, int ch );
 	int  GetTextWide( HFont font, const char *text, int size = -1 );
 
-	void UploadTextureForFont(CBaseFont *font );
-
-	CUtlVector<CBaseFont*> m_Fonts;
-	struct font_file
-	{
-		int length;
-		unsigned char *data;
-	};
-	CUtlHashMap<CUtlString, font_file> m_FontFiles;
+	CUtlVector<CBaseFont *> m_Fonts;
+	float m_flPrevScale;
 
 	friend class CFontBuilder;
 };
 
-// lazy to fix code everywhere
-#ifndef CLIENT_DLL
 extern CFontManager *g_FontMgr;
-#endif
 
 #endif // FONTMANAGER_H
