@@ -27,10 +27,6 @@ GNU General Public License for more details.
 #define SCALE_FONTS
 #endif
 
-#if defined(_WIN32)
-#undef GetCharABCWidths
-#endif // defined(_WIN32)
-
 class CBaseFont
 {
 public:
@@ -44,41 +40,33 @@ public:
 		int outlineSize,
 		int scanlineOffset, float scanlineScale,
 		int flags ) = 0;
-	virtual bool HasChar( int ch ) const = 0;
-	virtual const char *GetBackendName( ) const = 0;
 	virtual int GetCharWidth( int ch ) = 0;
-	virtual void GetCharABCWidths( int ch, int &a, int &b, int &c );
-	virtual int  DrawCharacter( int ch, Point pt, int charH, const unsigned int color, bool forceAdditive = false ) = 0;
+	virtual void GetCharABCWidths( int ch, int &a, int &b, int &c ) = 0;
+	virtual bool HasChar( int ch ) const = 0;
+	virtual void SetRenderMode( bool forceAdditive ) {}
+	virtual int DrawCharacter( int ch, Point pt, int charH, const unsigned int color, bool forceAdditive = false ) = 0;
 
-	inline int GetHeight( ) const { return m_iHeight + GetEfxOffset( ); }
+	inline int GetHeight( ) const { return m_iHeight; }
 	inline int GetTall( ) const { return m_iTall; }
 	inline const char *GetName( ) const { return m_szName; }
 	inline int GetAscent( ) const { return m_iAscent; }
 	inline int GetMaxCharWidth( ) const { return m_iMaxCharWidth; }
 	inline int GetFlags( ) const { return m_iFlags; }
 	inline int GetWeight( ) const { return m_iWeight; }
-	inline int GetEfxOffset( ) const { return m_iBlur + m_iOutlineSize; }
-	inline int GetEllipsisWide( ) { return m_iEllipsisWide; }
+	inline int GetEllipsisWide( ) const { return m_iEllipsisWide; }
 
-	bool IsEqualTo( const char *name, int tall, int weight, int blur, int flags ) const;
+	bool IsEqualTo( const char *name, int tall, int weight, int blur, float brighten, int outlineSize, int scanlineOffset, float scanlineScale, int flags ) const;
 
 protected:
-	char m_szName[32];
-	int	 m_iTall, m_iWeight, m_iFlags, m_iHeight, m_iMaxCharWidth;
-	int  m_iAscent;
-	bool m_bAdditive;
-
-	// blurring
-	int  m_iBlur;
+	char  m_szName[128];
+	int   m_iTall, m_iWeight, m_iFlags, m_iHeight, m_iMaxCharWidth;
+	int   m_iAscent;
+	int   m_iBlur;
 	float m_fBrighten;
-
-	// Scanlines
-	int  m_iScanlineOffset;
+	int   m_iScanlineOffset;
 	float m_fScanlineScale;
-
-	// Outlines
-	int  m_iOutlineSize;
-	int  m_iEllipsisWide;
+	int   m_iOutlineSize;
+	int   m_iEllipsisWide;
 	friend class CFontManager;
 };
 
@@ -121,23 +109,21 @@ public:
 
 	int GetTextWideScaled( HFont font, const char *text, const int height, int size = -1 );
 
+	void SetRenderMode( HFont font, bool forceAdditive );
 	int DrawCharacter( HFont font, int ch, Point pt, int charH, const unsigned int color, bool forceAdditive = false );
-
-	CBaseFont *GetIFontFromHandle( HFont font );
 
 	int GetEllipsisWide( HFont font ); // cached wide of "..."
 private:
+	CBaseFont *GetIFontFromHandle( HFont font );
 	int  GetCharacterWidth( HFont font, int ch );
 	int  GetTextWide( HFont font, const char *text, int size = -1 );
 
 	CUtlVector<CBaseFont *> m_Fonts;
+	float m_flPrevScale;
 
 	friend class CFontBuilder;
 };
 
-// lazy to fix code everywhere
-#ifndef CLIENT_DLL
 extern CFontManager *g_FontMgr;
-#endif
 
 #endif // FONTMANAGER_H

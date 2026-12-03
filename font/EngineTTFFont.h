@@ -30,9 +30,8 @@ public:
 
 	int GetCharWidth( int ch ) override;
 	void GetCharABCWidths( int ch, int &a, int &b, int &c ) override;
-	bool HasChar( int ch ) const override { return m_pfns->HasChar ? ( m_pfns->HasChar( m_engineFont, ch ) != 0 ) : true; }
-	const char *GetBackendName( ) const override { return "engine"; }
-
+	bool HasChar( int ch ) const override;
+	void SetRenderMode( bool forceAdditive ) override;
 	int DrawCharacter( int ch, Point pt, int charH, const unsigned int color, bool forceAdditive ) override;
 
 private:

@@ -318,6 +318,9 @@ int UI_DrawString( HFont font, int x, int y, int w, int h,
 	int ellipsisWide = g_FontMgr->GetEllipsisWide( font );
 	bool giveup = false;
 
+	// set TTF render mode once per string instead of per character
+	g_FontMgr->SetRenderMode( font, ( flags & ETF_ADDITIVE ) != 0 );
+
 	while( string[i] && !giveup )
 	{
 		char line[1024], *l;

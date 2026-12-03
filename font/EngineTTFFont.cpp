@@ -12,6 +12,14 @@ the Free Software Foundation, either version 3 of the License, or
 #include "Utils.h"
 #include "BaseMenu.h"
 
+static_assert(
+	FONT_ITALIC == TTF_ITALIC &&
+	FONT_UNDERLINE == TTF_UNDERLINE &&
+	FONT_STRIKEOUT == TTF_STRIKEOUT &&
+	FONT_NEAREST == TTF_NEAREST &&
+	FONT_MONO == TTF_MONO,
+	"EFontFlags must match TTF_* flags" );
+
 CEngineTTFFont::CEngineTTFFont( ttf_funcs_t *pfns )
 	: CBaseFont( ), m_pfns( pfns ), m_engineFont( nullptr )
 { }
@@ -42,9 +50,9 @@ bool CEngineTTFFont::Create( const char *name, int tall, int weight,
 	m_iScanlineOffset = scanlineOffset;
 	m_fScanlineScale = scanlineScale;
 
-	m_iHeight = m_pfns->GetHeight( m_engineFont ) - GetEfxOffset();
+	m_iHeight = m_pfns->GetHeight( m_engineFont );
 	m_iAscent = m_pfns->GetAscent( m_engineFont );
-	m_iMaxCharWidth = m_pfns->GetMaxCharWidth( m_engineFont );
+	m_iMaxCharWidth = m_pfns->GetMaxCharWidth ? m_pfns->GetMaxCharWidth( m_engineFont ) : 0;
 	m_iEllipsisWide = m_pfns->GetEllipsisWide( m_engineFont );
 
 	return true;
@@ -57,19 +65,34 @@ int CEngineTTFFont::GetCharWidth( int ch )
 
 void CEngineTTFFont::GetCharABCWidths( int ch, int &a, int &b, int &c )
 {
-	m_pfns->GetABCWidths( m_engineFont, ch, &a, &b, &c );
+	if( m_pfns->GetABCWidths )
+		m_pfns->GetABCWidths( m_engineFont, ch, &a, &b, &c );
+	else
+	{
+		a = c = 0;
+		b = GetCharWidth( ch );
+	}
+}
+
+bool CEngineTTFFont::HasChar( int ch ) const
+{
+	return m_pfns->HasChar ? ( m_pfns->HasChar( m_engineFont, ch ) != 0 ) : true;
+}
+
+void CEngineTTFFont::SetRenderMode( bool forceAdditive )
+{
+	if( m_pfns->SetRenderMode )
+		m_pfns->SetRenderMode( forceAdditive );
 }
 
 int CEngineTTFFont::DrawCharacter( int ch, Point pt, int charH, const unsigned int color, bool forceAdditive )
 {
 	int r, g, b, a;
+	(void)forceAdditive;
 	UnpackRGBA( r, g, b, a, color );
 
 	if( uiStatic.enableAlphaFactor )
 		a = (int)( a * uiStatic.alphaFactor );
-
-	if( m_pfns->SetRenderMode )
-		m_pfns->SetRenderMode( forceAdditive );
 
 	// mainui disables SCALE_FONTS, so charH only triggers scaling when explicitly enabled
 #ifdef SCALE_FONTS
