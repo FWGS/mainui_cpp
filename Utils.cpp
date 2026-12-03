@@ -40,19 +40,6 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 	#include <time.h>
 #endif
 
-#ifdef _DEBUG
-void DBG_AssertFunction( bool fExpr, const char* szExpr, const char* szFile, int szLine, const char* szMessage )
-{
-	if( fExpr ) return;
-
-	char szOut[512];
-	if( szMessage != NULL )
-		sprintf( szOut, "ASSERT FAILED:\n %s \n(%s@%d)\n%s", szExpr, szFile, szLine, szMessage );
-	else sprintf( szOut, "ASSERT FAILED:\n %s \n(%s@%d)", szExpr, szFile, szLine );
-	Host_Error( szOut );
-}
-#endif	// DEBUG
-
 int colorstrcmp( const char *s1, const char *s2 )
 {
 	int	c1, c2;

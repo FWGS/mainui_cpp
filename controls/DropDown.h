@@ -127,6 +127,11 @@ public:
 	CMenuDropDownStr() : CMenuDropDown() {}
 	void UpdateEditable() override;
 
+	void LinkCvar( const char *name ) override
+	{
+		CMenuEditable::LinkCvar( name, CVAR_STRING );
+	}
+
 	void SetCvar() override
 	{
 		SetCvarString( m_Values[m_iState] );
@@ -164,6 +169,11 @@ public:
 	CMenuDropDownInt() : CMenuDropDown() {}
 	void UpdateEditable() override;
 
+	void LinkCvar( const char *name ) override
+	{
+		CMenuEditable::LinkCvar( name, CVAR_VALUE );
+	}
+
 	void SetCvar() override
 	{
 		SetCvarValue( m_Values[m_iState] );
@@ -200,6 +210,11 @@ class CMenuDropDownFloat : public CMenuDropDown
 public:
 	CMenuDropDownFloat() : CMenuDropDown() {}
 	void UpdateEditable() override;
+
+	void LinkCvar( const char *name ) override
+	{
+		CMenuEditable::LinkCvar( name, CVAR_VALUE );
+	}
 
 	void SetCvar() override
 	{

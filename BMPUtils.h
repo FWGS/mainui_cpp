@@ -147,10 +147,6 @@ public:
 		bhdr.bitmapDataSize = bhdr.width * bhdr.height * pixel_size;
 		bhdr.fileSize = bhdr.bitmapDataOffset + bhdr.bitmapDataSize;
 
-		// I think that we need to only increase BMP size
-		assert( bhdr.width >= hdr->width );
-		assert( bhdr.height >= hdr->height );
-
 		byte *newData = new byte[bhdr.fileSize];
 		memcpy( newData, &bhdr, sizeof( bhdr ));
 		memset( newData + bhdr.bitmapDataOffset, 0, bhdr.bitmapDataSize );

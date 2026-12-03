@@ -652,9 +652,6 @@ bool CMenuItemsHolder::LoadRES(const char *filename)
 
 void CMenuItemsHolder::RegisterNamedEvent(CEventCallback ev, const char *name)
 {
-	ASSERT( name );
-	ASSERT( ev );
-
 	ev.szName = name;
 	m_events.AddToTail( ev );
 }

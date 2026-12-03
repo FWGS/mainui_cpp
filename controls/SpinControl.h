@@ -33,6 +33,12 @@ public:
 	void Draw( void ) override;
 	void UpdateEditable() override;
 
+	using BaseClass::LinkCvar;
+	void LinkCvar( const char *name ) override
+	{
+		BaseClass::LinkCvar( name, CVAR_VALUE );
+	}
+
 	void Setup( CMenuBaseArrayModel *model );
 	void Setup( float minValue, float maxValue, float range );
 
@@ -45,6 +51,8 @@ public:
 	const char *GetCurrentString( ) { return m_pModel ? m_pModel->GetText( (int)m_flCurValue ) : NULL; }
 
 	void ForceDisplayString( const char *display );
+
+	bool bWrapAround;
 
 private:
 	const char *MoveLeft();

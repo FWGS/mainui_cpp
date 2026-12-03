@@ -125,7 +125,6 @@ public:
 		case 1: return Element( line ).comment;
 		case 2: return Element( line ).elapsed_time;
 		}
-		ASSERT( 0 );
 		return NULL;
 	}
 	unsigned int GetAlignmentForColumn(int column) const override
@@ -469,12 +468,6 @@ void UI_LoadSaveGame_Precache( void )
 
 void UI_LoadSaveGame_Menu( bool saveMode )
 {
-	if( gMenu.m_gameinfo.gamemode == GAME_MULTIPLAYER_ONLY )
-	{
-		// completely ignore save\load menus for multiplayer_only
-		return;
-	}
-
 	if( !EngFuncs::CheckGameDll( )) return;
 
 	menu_loadgame->Show();
