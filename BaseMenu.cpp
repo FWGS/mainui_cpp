@@ -1203,6 +1203,11 @@ void UI_Init( void )
 	ui_background_stretch = EngFuncs::CvarRegister( "ui_background_stretch", "0", FCVAR_ARCHIVE );
 	ui_logohorizontal = EngFuncs::CvarRegister( "ui_logohorizontal", "0", FCVAR_ARCHIVE );
 
+#if MAINUI_GBX_MENU_INTERPRETER
+	// Gearbox GUI scripts as the main menu, when the game has them
+	EngFuncs::CvarRegister( "ui_gbxgui", "1", FCVAR_ARCHIVE );
+#endif
+
 	// show cl_predict dialog
 	EngFuncs::CvarRegister( "menu_mp_firsttime2", "1", FCVAR_ARCHIVE );
 

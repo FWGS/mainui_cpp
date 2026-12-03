@@ -1905,6 +1905,10 @@ UI_AddServerToList
 */
 void UI_AddServerToList( netadr_t adr, const char *info )
 {
+#if MAINUI_GBX_MENU_INTERPRETER
+	UI_GbxFrontend_AddServer( adr, info );
+#endif
+
 	if( !menu_internetgames )
 		return;
 

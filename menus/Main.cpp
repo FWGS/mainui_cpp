@@ -433,7 +433,17 @@ void CMenuMain::Think()
 	CMenuFramework::Think();
 }
 
-ADD_MENU( menu_main, CMenuMain, UI_Main_Menu );
+ADD_MENU3( menu_main, CMenuMain, UI_Main_Menu );
+
+void UI_Main_Menu( void )
+{
+#if MAINUI_GBX_MENU_INTERPRETER
+	if( UI_GbxFrontend_Start( ))
+		return;
+#endif
+
+	menu_main->Show();
+}
 
 /*
 =================
