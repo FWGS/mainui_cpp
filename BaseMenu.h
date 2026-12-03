@@ -272,6 +272,10 @@ public:
 
 // Menus
 void UI_Main_Menu( void );
+#if MAINUI_GBX_MENU_INTERPRETER
+bool UI_GbxFrontend_Start( void ); // GbxFrontend.cpp
+void UI_GbxFrontend_AddServer( netadr_t adr, const char *info );
+#endif
 void UI_NewGame_Menu( void );
 void UI_WorldMap_Menu( void ); // WorldMap.cpp
 void UI_LoadGame_Menu( void );

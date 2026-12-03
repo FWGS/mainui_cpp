@@ -508,6 +508,17 @@ public:
 			textfuncs.pfnSetTextInputBuffer( text );
 	}
 
+	// NULL if the engine can't bind pictures for it
+	static inline triangleapi_t *TriAPI( void )
+	{
+		return textfuncs.pfnPIC_Bind ? textfuncs.pTriAPI : NULL;
+	}
+
+	static inline int PIC_Bind( HIMAGE hPic )
+	{
+		return textfuncs.pfnPIC_Bind ? textfuncs.pfnPIC_Bind( hPic ) : 0;
+	}
+
 	static inline bool GetRenderers( int num, char *sz1, size_t s1, char *sz2, size_t s2 )
 	{
 		return textfuncs.pfnGetRenderers( num, sz1, s1, sz2, s2 ) != 0;

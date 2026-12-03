@@ -28,6 +28,7 @@ set(CMAKE_CXX_STANDARD 11)
 option(MAINUI_USE_CUSTOM_FONT_RENDER "Use custom font rendering" ON)
 option(MAINUI_USE_STB "Use stb_truetype.h for rendering(*nix-only)" OFF)
 option(MAINUI_FONT_SCALE "Scale fonts by height" OFF)
+option(MAINUI_GBX_MENU_INTERPRETER "Gearbox GUI scripts interpreter, menus of Half-Life PS2 and 007 NightFire" OFF)
 
 if(NOT XASH_SDK)
 	set(XASH_SDK "sdk_includes/")
@@ -38,7 +39,13 @@ file(GLOB MAINUI_MENUS_SOURCES "menus/*.cpp" "menus/dynamic/*.cpp")
 file(GLOB MAINUI_FONT_RENDER_SOURCES "font/*.cpp")
 file(GLOB MAINUI_SOURCES "miniutl/*.cpp" "*.cpp")
 
-add_library(menu SHARED ${MAINUI_CONTROLS_SOURCES} ${MAINUI_MENUS_SOURCES} ${MAINUI_FONT_RENDER_SOURCES} ${MAINUI_SOURCES})
+if(MAINUI_GBX_MENU_INTERPRETER)
+	file(GLOB MAINUI_GBXGUI_SOURCES "gbxgui/*.cpp")
+	include_directories(gbxgui/)
+	add_definitions(-DMAINUI_GBX_MENU_INTERPRETER)
+endif()
+
+add_library(menu SHARED ${MAINUI_CONTROLS_SOURCES} ${MAINUI_MENUS_SOURCES} ${MAINUI_FONT_RENDER_SOURCES} ${MAINUI_GBXGUI_SOURCES} ${MAINUI_SOURCES})
 
 if(NOT WIN32 AND NOT MINGW)
 	add_compile_options(-Wall -Wextra -Wno-unused-parameter -Wno-unused-variable)
