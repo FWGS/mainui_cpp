@@ -92,3 +92,19 @@ def build(bld):
 		install_path = bld.env.LIBDIR,
 		cmake_skip = True
 	)
+
+	if bld.env.TESTS and bld.env.MAINUI_GBX_MENU_INTERPRETER:
+		bld.objects(
+			source = bld.path.ant_glob(['gbxgui/*.cpp', 'miniutl/*.cpp']),
+			target = 'gbxgui_objects',
+			includes = ['miniutl/', 'gbxgui/'],
+			export_includes = ['miniutl/', 'gbxgui/'],
+			use = 'werror'
+		)
+
+		for name in ['gbxscript', 'gbxpainter', 'gbxgui', 'gbxcvars', 'gbxmanager', 'gbxnightfire', 'gbxsystem']:
+			bld.program(features = 'test',
+				source = 'tests/test_%s.cpp' % name,
+				target = 'test_%s' % name,
+				use = 'gbxgui_objects werror',
+				install_path = None)
