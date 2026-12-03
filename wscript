@@ -19,6 +19,8 @@ def options(opt):
 	grp = opt.add_option_group('MainUI C++ options')
 	grp.add_option('--enable-stbtt', action = 'store_true', dest = 'USE_STBTT', default = False,
 		help = 'prefer stb_truetype.h over freetype [default: %(default)s]')
+	grp.add_option('--enable-gbx-menu-interpreter', action = 'store_true', dest = 'GBX_MENU_INTERPRETER', default = False,
+		help = 'enable Gearbox GUI scripts interpreter, menus of Half-Life PS2 and 007 NightFire [default: %(default)s]')
 
 	return
 
@@ -42,6 +44,9 @@ def configure(conf):
 	conf.env.append_unique('CXXFLAGS', conf.get_flags_by_compiler(nortti, conf.env.COMPILER_CC))
 
 	conf.define_cond('MAINUI_USE_STB', conf.options.USE_STBTT)
+
+	conf.env.MAINUI_GBX_MENU_INTERPRETER = conf.options.GBX_MENU_INTERPRETER
+	conf.define_cond('MAINUI_GBX_MENU_INTERPRETER', conf.options.GBX_MENU_INTERPRETER)
 
 	if conf.env.DEST_OS in ['android', 'psp']:
 		conf.env.append_unique('CXXFLAGS', '-fno-exceptions')
@@ -74,6 +79,10 @@ def build(bld):
 		'sdk_includes/public',
 		'sdk_includes/pm_shared'
 	]
+
+	if bld.env.MAINUI_GBX_MENU_INTERPRETER:
+		source += bld.path.ant_glob('gbxgui/*.cpp')
+		includes += ['gbxgui/']
 
 	bld.shlib(
 		source   = source,
