@@ -51,9 +51,6 @@
     <ClCompile Include="..\Btns.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="..\unicode_strtools.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
     <ClCompile Include="..\Utils.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
@@ -73,6 +70,9 @@
       <Filter>Исходные файлы</Filter>
     </ClCompile>
     <ClCompile Include="..\udll_int.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="..\utflib.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
     <ClCompile Include="..\controls\Field.cpp">
@@ -139,6 +139,18 @@
       <Filter>Исходные файлы\controls</Filter>
     </ClCompile>
     <ClCompile Include="..\controls\Editable.cpp">
+      <Filter>Исходные файлы\controls</Filter>
+    </ClCompile>
+    <ClCompile Include="..\controls\AnimatedBanner.cpp">
+      <Filter>Исходные файлы\controls</Filter>
+    </ClCompile>
+    <ClCompile Include="..\controls\ColorPicker.cpp">
+      <Filter>Исходные файлы\controls</Filter>
+    </ClCompile>
+    <ClCompile Include="..\controls\DropDown.cpp">
+      <Filter>Исходные файлы\controls</Filter>
+    </ClCompile>
+    <ClCompile Include="..\controls\MovieBanner.cpp">
       <Filter>Исходные файлы\controls</Filter>
     </ClCompile>
     <ClCompile Include="..\font\FontManager.cpp">
@@ -243,6 +255,18 @@
     <ClCompile Include="..\menus\ServerBrowser.cpp">
       <Filter>Исходные файлы\menus</Filter>
     </ClCompile>
+    <ClCompile Include="..\menus\ColorPickerDialog.cpp">
+      <Filter>Исходные файлы\menus</Filter>
+    </ClCompile>
+    <ClCompile Include="..\menus\Gyro.cpp">
+      <Filter>Исходные файлы\menus</Filter>
+    </ClCompile>
+    <ClCompile Include="..\menus\ServerInfo.cpp">
+      <Filter>Исходные файлы\menus</Filter>
+    </ClCompile>
+    <ClCompile Include="..\menus\WorldMap.cpp">
+      <Filter>Исходные файлы\menus</Filter>
+    </ClCompile>
     <ClCompile Include="..\miniutl\utlmemory.cpp">
       <Filter>Исходные файлы\miniutl</Filter>
     </ClCompile>
@@ -263,9 +287,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\unicode_strtools.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
     <ClInclude Include="..\Utils.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
@@ -312,6 +333,12 @@
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="..\Scissor.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="..\ColorUtils.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="..\utflib.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="..\controls\BaseItem.h">
@@ -380,6 +407,18 @@
     <ClInclude Include="..\controls\BaseClientWindow.h">
       <Filter>Файлы заголовков\controls</Filter>
     </ClInclude>
+    <ClInclude Include="..\controls\AnimatedBanner.h">
+      <Filter>Файлы заголовков\controls</Filter>
+    </ClInclude>
+    <ClInclude Include="..\controls\ColorPicker.h">
+      <Filter>Файлы заголовков\controls</Filter>
+    </ClInclude>
+    <ClInclude Include="..\controls\DropDown.h">
+      <Filter>Файлы заголовков\controls</Filter>
+    </ClInclude>
+    <ClInclude Include="..\controls\MovieBanner.h">
+      <Filter>Файлы заголовков\controls</Filter>
+    </ClInclude>
     <ClInclude Include="..\font\FontManager.h">
       <Filter>Файлы заголовков\font</Filter>
     </ClInclude>
@@ -396,6 +435,9 @@
       <Filter>Файлы заголовков\font</Filter>
     </ClInclude>
     <ClInclude Include="..\menus\PlayerIntroduceDialog.h">
+      <Filter>Файлы заголовков\menus</Filter>
+    </ClInclude>
+    <ClInclude Include="..\menus\ColorPickerDialog.h">
       <Filter>Файлы заголовков\menus</Filter>
     </ClInclude>
     <ClInclude Include="..\model\BaseModel.h">
