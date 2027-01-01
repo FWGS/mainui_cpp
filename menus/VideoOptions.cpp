@@ -63,6 +63,8 @@ public:
 	CMenuCheckBox	filtering;
 	CMenuCheckBox	detailtex;
 	CMenuCheckBox	hudscale;
+	CMenuCheckBox	dof;
+	CMenuSlider	dofIntensity;
 	CMenuYesNoMessageBox	msgBox;
 
 	HIMAGE		hTestImage;
@@ -106,6 +108,9 @@ void CMenuVidOptions::SaveAndPopMenu( void )
 	overbright.WriteCvar();
 	filtering.WriteCvar();
 	hudscale.WriteCvar();
+	dof.WriteCvar();
+	dofIntensity.WriteCvar();
+	EngFuncs::ClientCmd( true, "writecfg\n" );
 	// gamma and brightness is already written
 
 	CMenuFramework::SaveAndPopMenu();
@@ -166,7 +171,7 @@ void CMenuVidOptions::_Init( void )
 	banner.SetPicture( ART_BANNER );
 
 	testImage.iFlags = QMF_INACTIVE;
-	testImage.SetRect( 390, 225, 480, 450 );
+	testImage.SetRect( 390, 195, 480, 450 );
 	testImage.SetPicture( ART_GAMMA );
 
 	int height = 280;
@@ -223,6 +228,13 @@ void CMenuVidOptions::_Init( void )
 	hudscale.szName = L( "Auto scale HUD" );
 	hudscale.SetCoord( 72, height );
 	height += 50;
+
+	dof.szName = L( "Depth of Field" );
+	dof.SetCoord( 390, 665 );
+
+	dofIntensity.szName = L( "DoF intensity" );
+	dofIntensity.SetCoord( 390, 735 );
+	dofIntensity.Setup( 0.5f, 4.0f, 0.25f );
 
 	msgBox.SetMessage( L( "^1WARNING: This is an experimental option and turning it on might break mods!^7\n\nReload the game or reconnect to the server to apply the settings."));
 	msgBox.onNegative.pExtra = &hudscale;
@@ -283,6 +295,8 @@ void CMenuVidOptions::_Init( void )
 	AddItem( overbright );
 	AddItem( filtering );
 	AddItem( hudscale );
+	AddItem( dof );
+	AddItem( dofIntensity );
 	AddItem( testImage );
 
 #if LEGACY_VIEWSIZE
@@ -298,6 +312,8 @@ void CMenuVidOptions::_Init( void )
 	overbright.LinkCvar( "gl_overbright" );
 	// skip filtering.LinkCvar, different names in ref_gl and ref_soft
 	hudscale.LinkCvar( "hud_scale" );
+	dof.LinkCvar( "r_dof" );
+	dofIntensity.LinkCvar( "r_dof_blur" );
 }
 
 void CMenuVidOptions::_VidInit()
@@ -342,6 +358,10 @@ void CMenuVidOptions::Reload()
 
 	overbright.SetGrayed( !gl_active );
 	overbright.SetInactive( !gl_active );
+	dof.SetGrayed( !gl_active );
+	dof.SetInactive( !gl_active );
+	dofIntensity.SetGrayed( !gl_active );
+	dofIntensity.SetInactive( !gl_active );
 
 	if( soft_active || gl_active )
 	{
