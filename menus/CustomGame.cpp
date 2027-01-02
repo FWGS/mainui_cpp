@@ -180,6 +180,28 @@ void CMenuModListModel::Update( void )
 		if( !gi )
 			break;
 
+		{
+			size_t len = strlen( gi->gamefolder );
+			const char *suffixes[] = { "_addon", "_hd" };
+			bool isOverlay = false;
+			for( int s = 0; s < 2 && !isOverlay; s++ )
+			{
+				size_t slen = strlen( suffixes[s] );
+				if( len > slen && !stricmp( gi->gamefolder + len - slen, suffixes[s] ))
+				{
+					char base[64];
+					Q_strncpy( base, gi->gamefolder, len - slen + 1 );
+					for( int j = 0; ; j++ )
+					{
+						gameinfo2_t *baseGi = EngFuncs::GetModInfo( j );
+						if( !baseGi ) break;
+						if( !stricmp( baseGi->gamefolder, base )) { isOverlay = true; break; }
+					}
+				}
+			}
+			if( isOverlay ) continue;
+		}
+
 		Q_strncpy( mod.dir, gi->gamefolder, sizeof( mod.dir ));
 		Q_strncpy( mod.webSite, gi->game_url, sizeof( mod.webSite ));
 		Q_strncpy( mod.type, gi->type, sizeof( mod.type ));
